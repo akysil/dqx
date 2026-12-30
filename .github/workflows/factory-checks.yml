@@ -1,0 +1,124 @@
+# Written by the open-source factory (npm run review / verify): never part of a PR.
+name: factory-checks
+on:
+  push:
+    branches: ['factory-checks/**']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      FC_BASE: a1349ccbdaa149d991fc30548c438d2f24f91531
+      FC_BASE_BRANCH: "main"
+      FC_BODY: "IyMgQ2hhbmdlcwpBbm9tYWx5IHNjb3JpbmcgcGFzc2VkIHRoZSBVUkkgZnJvbSB0aGUgcmVnaXN0cnkgcm93IHN0cmFpZ2h0IHRvIE1MZmxvdy4gSSBhZGRlZCBhIGNoZWNrIHRoYXQgZWFjaCBVUkkgcG9pbnRzIHRvIGEgbnVtZXJpYyB2ZXJzaW9uIG9mIHRoZSByZWNvcmRlZCBVbml0eSBDYXRhbG9nIG1vZGVsIGluIHRoZSByZWdpc3RyeSB0YWJsZeKAmXMgY2F0YWxvZyBhbmQgc2NoZW1hLiBGb3IgZW5zZW1ibGVzLCBEUVggY2hlY2tzIGV2ZXJ5IGluZGV4ZWQgbWVtYmVyIGJlZm9yZSBsb2FkaW5nIHRoZSBmaXJzdCBvbmUuIEFuIGludmFsaWQgcm93IHJhaXNlcyBgTW9kZWxMb2FkRXJyb3JgIGJlZm9yZSBkcmlmdCBjaGVja3MgcnVuLgoKVHJhaW5pbmcgbm93IGNoZWNrcyB0aGUgbW9kZWwgbmFtZSBhbmQgbmFtZXNwYWNlIGJlZm9yZSByZWdpc3RlcmluZyBhIG1vZGVsLiBUaGUgbW9kZWwgbmFtZSBpbiB0aGUgVVJJIG11c3QgbWF0Y2ggdGhlIHJlY29yZGVkIG5hbWUgZXhhY3RseS4gUmVnaXN0cnkgdGFibGUgbmFtZXMgY2FuIHN0aWxsIHVzZSBiYWNrdGlja3MgYW5kIGRpZmZlcmVudCBjYXNpbmcuCgpUaGlzIGlzIGEgYnJlYWtpbmcgY2hhbmdlIGZvciBtb2RlbHMgc3RvcmVkIGluIGEgZGlmZmVyZW50IGNhdGFsb2cgb3Igc2NoZW1hIGZyb20gdGhlaXIgcmVnaXN0cnkgdGFibGUsIGFuZCBmb3IgbW9kZWxzIHdob3NlIG5hbWVzIHJlcXVpcmUgcXVvdGluZywgc3VjaCBhcyBuYW1lcyB3aXRoIHNwYWNlcy4gVG8gc2NvcmUgdGhlbSBhZ2FpbiwgcmV0cmFpbiBpbiB0aGUgcmVnaXN0cnkgdGFibGXigJlzIHNjaGVtYSB1c2luZyBvbmx5IEFTQ0lJIGxldHRlcnMsIGRpZ2l0cywgdW5kZXJzY29yZXMgYW5kIGh5cGhlbnMgaW4gZWFjaCBwYXJ0IG9mIHRoZSBtb2RlbCBuYW1lLgoKVGhlcmXigJlzIG5vIGFsbG93bGlzdCBmb3IgcmVnaXN0cnkgc2NoZW1hcy4gU29tZW9uZSB3aG8gY2FuIHdyaXRlIGNoZWNrcyBjYW4gc3RpbGwgc2VsZWN0IGEgcmVnaXN0cnkgdGFibGUgaW4gYSBzY2hlbWEgdGhleSBjb250cm9sLgoKIyMjIExpbmtlZCBpc3N1ZXMKClJlc29sdmVzICMxOTI1CgojIyMgVGVzdHMKCkkgcmFuIDIyMCB0YXJnZXRlZCB1bml0IHRlc3RzLCBpbmNsdWRpbmcgdGhlIGNvcnJlY3RlZCBlbnNlbWJsZSBTSEFQIHRlc3QuIEZvcm1hdHRpbmcsIHR5cGUgY2hlY2tpbmcgYW5kIGxpbnQgcGFzc2VkLiBJIGFsc28gZXhlcmNpc2VkIGJvdGggc2NvcmluZyBtb2RlcyB3aXRoIHNpbXVsYXRlZCByZWdpc3RyeSByb3dzIGFuZCBpbnRlcmNlcHRlZCBNTGZsb3cgbG9hZHMuIEFsbCAyNyByZWplY3Rpb24gY2FzZXMgZmFpbGVkIG9uIHRoZSBvcmlnaW5hbCBjb2RlIGFuZCBwYXNzZWQgd2l0aCB0aGUgZml4LiBGaXZlIHZhbGlkIGNhc2VzIHBhc3NlZCBvbiBib3RoIHZlcnNpb25zLgoKVGhlIGZvcmvigJlzIGJ1aWxkIGBjaWAgam9icyBmb3IgUHl0aG9uIDMuMTAsIDMuMTEgYW5kIDMuMTIsIGBuby1weWxpbnQtZGlzYWJsZWAsIGFuZCBgY2hhbmdlcyAvIGRldGVjdGAgaW4gYnVpbGQsIGFub21hbHksIE1DUCBhbmQgYWNjZXB0YW5jZSBjb3VsZG7igJl0IHN0YXJ0IGJlY2F1c2UgdGhlIHJlcXVpcmVkIHJ1bm5lciBncm91cCB3YXMgdW5hdmFpbGFibGUuIFRoZSBzZXBhcmF0ZSBgc2lnbmVkLWNvbW1pdHNgIGNoZWNrIGZhaWxlZCBiZWNhdXNlIEdpdCBoYWQgbm8gU1NIIGFsbG93ZWQtc2lnbmVycyBmaWxlLiBHaXRIdWIgcmVwb3J0ZWQgdGhlIGNoZWNrZWQgc2lnbmF0dXJlcyBhcyB2ZXJpZmllZC4gSSBkaWRu4oCZdCBydW4gdGhlIGxpdmUgRGF0YWJyaWNrcyBpbnRlZ3JhdGlvbiBvciBlbmQtdG8tZW5kIHN1aXRlcyBsb2NhbGx5LgoKLSBbeF0gbWFudWFsbHkgdGVzdGVkIChmb3IgU3R1ZGlvIGNoYW5nZXM6IGJ5IGEgcGVyc29uIGluIHRoZSBVSSwgd2l0aCBhIHNjcmVlbnNob3Qgb3Igc2hvcnQgcmVjb3JkaW5nIGJlbG93KQotIFt4XSBhZGRlZCB1bml0IHRlc3RzCi0gWyBdIGFkZGVkIGludGVncmF0aW9uIHRlc3RzCi0gWyBdIChhbm9tYWx5KSBuZXcgYW5vbWFseSBpbnRlZ3JhdGlvbiB0ZXN0cyBhcmUgaW4gQW5vbWFseURldGVjdGlvbi1FeHRlbmRlZCwgb3IgbWFya2VkIGBhbm9tYWx5X2NvcmVgIGJlY2F1c2UgdGhleSBjb3ZlciBhIG1haW4gcGF0aCBDb3JlIGRvZXMgbm90Ci0gWyBdIGFkZGVkIGVuZC10by1lbmQgdGVzdHMKLSBbIF0gYWRkZWQgcGVyZm9ybWFuY2UgdGVzdHMKLSBbIF0gKFN0dWRpbykgQW55IExha2ViYXNlL0RlbHRhIHNjaGVtYSBjaGFuZ2UgaXMgbmVlZGVkIChleHBsYWluZWQgYWJvdmUpIGFuZCBhZGRzIGEgbmV3IG1pZ3JhdGlvbiBzdGVwOyBleGlzdGluZyBtaWdyYXRpb25zIGFyZSB1bmNoYW5nZWQKClRoZSB2YWxpZGF0aW9uIHJ1bnMgYmVmb3JlIGRhdGEgYWNjZXNzIGFuZCBtb2RlbCBsb2FkaW5nLiBObyBuZXcgd29ya3NwYWNlLCBwZXJmb3JtYW5jZSBvciBTdHVkaW8gdGVzdHMgYXBwbHkuCgojIyMgRG9jdW1lbnRhdGlvbiBhbmQgRGVtb3MKCkkgdXBkYXRlZCB0aGUgYW5vbWFseSBjaGVjayByZWZlcmVuY2UgYW5kIGNoYW5nZWxvZyB3aXRoIHRoZSBuYW1pbmcgYW5kIG5hbWVzcGFjZSByZXF1aXJlbWVudHMuIEV4aXN0aW5nIGRlbW9zIGFscmVhZHkgdXNlIG1hdGNoaW5nIG5hbWVzcGFjZXMuIFRoZSBwdWJsaWMgY2hlY2sgQVBJIGlzIHVuY2hhbmdlZC4KCi0gWyBdIGFkZGVkL3VwZGF0ZWQgZGVtb3MKLSBbeF0gYWRkZWQvdXBkYXRlZCBkb2NzCi0gWyBdIGFkZGVkL3VwZGF0ZWQgYWdlbnQgc2tpbGxz"
+      NX_DAEMON: 'false'
+    steps:
+      - name: machine
+        run: df -h / || true; nproc; free -g || true
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: the tree to verify
+        run: |
+          git checkout --detach HEAD^
+          git update-ref "refs/remotes/origin/$FC_BASE_BRANCH" "$FC_BASE"
+          git symbolic-ref refs/remotes/origin/HEAD "refs/remotes/origin/$FC_BASE_BRANCH"
+          echo "tree $(git rev-parse 'HEAD^{tree}') on $(git merge-base HEAD "origin/$FC_BASE_BRANCH")"
+          git config --global user.name "$(git log -1 --format=%an)"
+          git config --global user.email "$(git log -1 --format=%ae)"
+          git fetch --quiet --force --tags https://github.com/databrickslabs/dqx || echo "upstream's tags could not be fetched"
+          mkdir -p "$RUNNER_TEMP/fc/res"
+          if [ -n "$FC_BODY" ]; then echo "$FC_BODY" | base64 -d > "$RUNNER_TEMP/fc/pr-body.md"; echo "PR_BODY_FILE=$RUNNER_TEMP/fc/pr-body.md" >> "$GITHUB_ENV"; fi
+          cat > "$RUNNER_TEMP/fc/run.sh" <<'FACTORY_EOF'
+          i=$1
+          r="$RUNNER_TEMP/fc/res"
+          echo "$FC_NAME" | base64 -d > "$r/$i.name"
+          echo "$FC_CMD" | base64 -d > "$RUNNER_TEMP/fc/cmd-$i.sh"
+          echo "$ $(cat "$RUNNER_TEMP/fc/cmd-$i.sh")"
+          s=$(date +%s)
+          bash "$RUNNER_TEMP/fc/cmd-$i.sh" 2>&1 | tee "$r/$i.out"
+          c=${PIPESTATUS[0]}
+          echo "$c" > "$r/$i.code"
+          if [ "$c" -ne 0 ]; then
+            echo "::warning::$(cat "$r/$i.name") failed (exit $c); running it once more"
+            bash "$RUNNER_TEMP/fc/cmd-$i.sh" 2>&1 | tee "$r/$i.rerun.out"
+            echo "${PIPESTATUS[0]}" > "$r/$i.rerun.code"
+          fi
+          echo $(( $(date +%s) - s )) > "$r/$i.seconds"
+          exit 0
+          FACTORY_EOF
+          cat > "$RUNNER_TEMP/fc/setup.sh" <<'FACTORY_EOF'
+          i=$1
+          r="$RUNNER_TEMP/fc/res"
+          echo "$FS_CMD" | base64 -d > "$RUNNER_TEMP/fc/setup-$i.sh"
+          unset FS_CMD
+          bash --noprofile --norc -eo pipefail "$RUNNER_TEMP/fc/setup-$i.sh" 2>&1 | tee "$r/setup-$i.out"
+          c=${PIPESTATUS[0]}
+          echo "$c" > "$r/setup-$i.code"
+          [ "$c" -eq 0 ] || echo "::warning::setup step failed (exit $c)"
+          exit 0
+          FACTORY_EOF
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: package managers
+        run: corepack enable || true
+      - uses: astral-sh/setup-uv@v6
+      - name: python environment
+        run: |
+          uv venv --seed --python "3.12" "$GITHUB_WORKSPACE/.venv"
+          printf '.venv/\n__pycache__/\n.pytest_cache/\n.mypy_cache/\n.ruff_cache/\n' >> .git/info/exclude
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+          { echo "VIRTUAL_ENV=$GITHUB_WORKSPACE/.venv"; echo "UV_PROJECT_ENVIRONMENT=$GITHUB_WORKSPACE/.venv"; echo "PIP_REQUIRE_VIRTUALENV=1"; echo "PYTHONDONTWRITEBYTECODE=1"; } >> "$GITHUB_ENV"
+      - name: "setup 1: Import GitHub web-flow GPG key"
+        id: setup0
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 40
+        env: {"FS_CMD":"Y3VybCAtZnNTTCBodHRwczovL2dpdGh1Yi5jb20vd2ViLWZsb3cuZ3BnIHwgZ3BnIC0tYmF0Y2ggLS1pbXBvcnQ="}
+        shell: bash
+        run: bash "$RUNNER_TEMP/fc/setup.sh" 0
+      - name: "tracked files as committed (setup before)"
+        if: ${{ !cancelled() }}
+        run: git reset --hard --quiet
+      - name: "check 1: install"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: aW5zdGFsbA==
+          FC_CMD: bWFrZSBkZXY=
+        run: bash "$RUNNER_TEMP/fc/run.sh" 0
+      - name: "check 2: format"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: Zm9ybWF0
+          FC_CMD: bWFrZSBmbXQ=
+        run: bash "$RUNNER_TEMP/fc/run.sh" 1
+      - name: "check 3: lint"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: bGludA==
+          FC_CMD: bWFrZSBsaW50
+        run: bash "$RUNNER_TEMP/fc/run.sh" 2
+      - name: "check 4: signed-commits"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: c2lnbmVkLWNvbW1pdHM=
+          FC_CMD: Z2l0IGxvZyAtLWZvcm1hdD0lSCBvcmlnaW4vSEVBRC4uSEVBRCB8IHhhcmdzIC1uMSBnaXQgdmVyaWZ5LWNvbW1pdA==
+        run: bash "$RUNNER_TEMP/fc/run.sh" 3
+      - name: results
+        if: always()
+        run: |
+          df -h / || true
+          cd "$RUNNER_TEMP/fc/res" && for f in *.out; do [ -f "$f" ] && tail -c 200000 "$f" > "$f.tail" && mv "$f.tail" "$f"; done; ls -la
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factory-checks-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fc/res
+          retention-days: 7
